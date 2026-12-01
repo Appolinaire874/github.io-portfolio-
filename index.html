@@ -5,150 +5,255 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appolinaire Bamogo – Élève ingénieur IA & Data</title>
 <meta name="description" content="Portfolio d’Appolinaire Bamogo, élève ingénieur en informatique (IA et Sciences de Données) à l’École Polytechnique de Ouagadougou.">
+<meta name="theme-color" content="#0b1220">
 <meta property="og:title" content="Appolinaire Bamogo – Portfolio">
 <meta property="og:description" content="Projets, parcours et compétences en IA, data et développement web.">
 <meta property="og:image" content="photo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Applique le thème avant l'affichage pour éviter le clignotement
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 
-<header class="side">
-  <img class="photo" src="photo.png" alt="Portrait d’Appolinaire Bamogo" width="160" height="160">
-  <h1>Appolinaire<br>Bamogo</h1>
-  <p class="role">Élève ingénieur en informatique, option Intelligence Artificielle et Sciences de Données</p>
-  <p class="status">Je cherche un stage.</p>
-  <nav aria-label="Sections">
-    <a href="#apropos">À propos</a>
-    <a href="#projets">Projets</a>
-    <a href="#experience">Stages</a>
-    <a href="#competences">Compétences</a>
-    <a href="#formation">Formation</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<header class="topbar">
+  <div class="wrap bar">
+    <a class="brand" href="#accueil" aria-label="Accueil"><span>AB</span></a>
+    <nav id="menu" aria-label="Sections">
+      <a href="#apropos">À propos</a>
+      <a href="#projets">Projets</a>
+      <a href="#experience">Stages</a>
+      <a href="#competences">Compétences</a>
+      <a href="#formation">Formation</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+    <div class="actions">
+      <button id="theme" class="icon-btn" aria-label="Changer de thème" title="Changer de thème">
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button id="burger" class="icon-btn burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
 </header>
 
 <main id="main">
-  <section id="apropos">
-    <h2>À propos</h2>
-    <p>Élève ingénieur en 2<sup>e</sup> année du cycle ingénieur en Génie Informatique à l’École Polytechnique de Ouagadougou, je m’intéresse à l’exploitation des données et aux technologies d’IA.</p>
-    <p>Je veux mettre ces compétences au service de la transformation numérique des entreprises burkinabè : analyse, automatisation et aide à la décision.</p>
-  </section>
 
-  <section id="projets">
-    <h2>Projets</h2>
-    <div class="filters" role="group" aria-label="Filtrer les projets">
-      <button class="on" data-f="all">Tous</button>
-      <button data-f="ia">IA & Data</button>
-      <button data-f="web">Web</button>
+  <!-- ACCUEIL -->
+  <section id="accueil" class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="badge"><span class="dot"></span> Je cherche un stage</p>
+        <h1>Appolinaire <span class="grad">Bamogo</span></h1>
+        <p class="lead">Élève ingénieur en informatique, option <strong>Intelligence Artificielle et Sciences de Données</strong>, à l’École Polytechnique de Ouagadougou.</p>
+        <div class="cta">
+          <a class="btn primary" href="#contact">Me contacter</a>
+          <a class="btn ghost" href="CV_Appolinaire_BAMOGO.pdf" download>Télécharger mon CV</a>
+          <a class="btn link" href="#projets">Voir mes projets →</a>
+        </div>
+        <ul class="facts">
+          <li><strong>4</strong><span>plateformes développées en stage</span></li>
+          <li><strong>2</strong><span>stages en entreprise</span></li>
+          <li><strong>5</strong><span>projets présentés</span></li>
+        </ul>
+      </div>
+      <div class="hero-photo">
+        <div class="ring"></div>
+        <img class="photo" src="photo.png" alt="Portrait d’Appolinaire Bamogo" width="360" height="360">
+      </div>
     </div>
-
-    <article class="project" data-t="ia">
-      <h3>Extraction de données comptables par Deep Learning</h3>
-      <p class="meta">Document AI, juillet 2026</p>
-      <p>Automatisation de l’extraction de données de factures et documents comptables burkinabè, avec export vers Excel.</p>
-      <ul>
-        <li>Fine-tuning de modèles open source (Donut) sur GPU gratuit (T4/A100, Google Colab)</li>
-        <li>Versionnage des modèles sur Hugging Face Hub</li>
-        <li>Interface : dépôt d’un document et téléchargement du fichier Excel (web/mobile)</li>
-      </ul>
-      <p class="tags"><span>Python</span><span>Deep Learning</span><span>Donut</span><span>Hugging Face</span></p>
-    </article>
-
-    <article class="project" data-t="ia">
-      <h3>Diagnostic de défauts de machines tournantes</h3>
-      <p class="meta">HACKATHON EPO</p>
-      <p>Préparation du jeu de données MAFAULDA pour classer six états de fonctionnement par apprentissage automatique.</p>
-      <ul>
-        <li>Sélection et traitement des mesures d’accéléromètres</li>
-        <li>Découpage en fenêtres et étiquetage</li>
-        <li>Ensembles équilibrés d’entraînement, de validation et de test</li>
-      </ul>
-      <p class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Jupyter</span></p>
-    </article>
-
-    <article class="project" data-t="ia">
-      <h3>Évaluation des enseignants du secondaire au Burkina Faso</h3>
-      <p class="meta">Projet de Data Analysis</p>
-      <p>Analyse exploratoire de données éducatives, statistiques descriptives et corrélations, avec visualisations et tableaux de bord.</p>
-      <p class="tags"><span>Python</span><span>EDA</span><span>Visualisation</span></p>
-    </article>
-
-    <article class="project" data-t="web">
-      <h3>Plateforme de gestion des mémoires et rapports de fin d’année</h3>
-      <p class="meta">Projet académique, 2024 à 2025, EPO</p>
-      <p>Plateforme web pour gérer les mémoires et rapports de fin d’année de l’école.</p>
-      <p class="tags"><span>Angular</span><span>Spring Boot</span><span>PostgreSQL</span></p>
-    </article>
-
-    <article class="project" data-t="web">
-      <h3>Refonte du site web de l’EPO</h3>
-      <p class="meta">Septembre 2025</p>
-      <p>Participation à la refonte du site de l’École Polytechnique de Ouagadougou.</p>
-    </article>
   </section>
 
+  <!-- A PROPOS -->
+  <section id="apropos" class="reveal">
+    <div class="wrap narrow">
+      <p class="eyebrow">À propos</p>
+      <h2>Des données et de l’IA au service des entreprises burkinabè</h2>
+      <p>Élève ingénieur en 2<sup>e</sup> année du cycle ingénieur en Génie Informatique à l’École Polytechnique de Ouagadougou, je m’intéresse à l’exploitation des données et aux technologies d’IA.</p>
+      <p>Je veux mettre ces compétences au service de la transformation numérique des entreprises burkinabè : analyse, automatisation et aide à la décision.</p>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Réalisations</p>
+      <h2>Projets</h2>
+      <div class="filters" role="group" aria-label="Filtrer les projets">
+        <button class="on" data-f="all">Tous</button>
+        <button data-f="ia">IA & Data</button>
+        <button data-f="web">Web</button>
+      </div>
+
+      <div class="grid">
+        <article class="card project reveal" data-t="ia">
+          <span class="chip-type">IA & Data</span>
+          <h3>Extraction de données comptables par Deep Learning</h3>
+          <p class="meta">Document AI · juillet 2026</p>
+          <p>Automatisation de l’extraction de données de factures et documents comptables burkinabè, avec export vers Excel.</p>
+          <ul>
+            <li>Fine-tuning de modèles open source (Donut) sur GPU gratuit (T4/A100, Google Colab)</li>
+            <li>Versionnage des modèles sur Hugging Face Hub</li>
+            <li>Interface : dépôt d’un document et téléchargement du fichier Excel (web/mobile)</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Deep Learning</span><span>Donut</span><span>Hugging Face</span></p>
+        </article>
+
+        <article class="card project reveal" data-t="ia">
+          <span class="chip-type">IA & Data</span>
+          <h3>Diagnostic de défauts de machines tournantes</h3>
+          <p class="meta">HACKATHON EPO</p>
+          <p>Préparation du jeu de données MAFAULDA pour classer six états de fonctionnement par apprentissage automatique.</p>
+          <ul>
+            <li>Sélection et traitement des mesures d’accéléromètres</li>
+            <li>Découpage en fenêtres et étiquetage</li>
+            <li>Ensembles équilibrés d’entraînement, de validation et de test</li>
+          </ul>
+          <p class="tags"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Jupyter</span></p>
+        </article>
+
+        <article class="card project reveal" data-t="ia">
+          <span class="chip-type">IA & Data</span>
+          <h3>Évaluation des enseignants du secondaire au Burkina Faso</h3>
+          <p class="meta">Projet de Data Analysis</p>
+          <p>Analyse exploratoire de données éducatives, statistiques descriptives et corrélations, avec visualisations et tableaux de bord.</p>
+          <p class="tags"><span>Python</span><span>EDA</span><span>Visualisation</span></p>
+        </article>
+
+        <article class="card project reveal" data-t="web">
+          <span class="chip-type web">Web</span>
+          <h3>Plateforme de gestion des mémoires et rapports de fin d’année</h3>
+          <p class="meta">Projet académique · 2024 à 2025 · EPO</p>
+          <p>Plateforme web pour gérer les mémoires et rapports de fin d’année de l’école.</p>
+          <p class="tags"><span>Angular</span><span>Spring Boot</span><span>PostgreSQL</span></p>
+        </article>
+
+        <article class="card project reveal" data-t="web">
+          <span class="chip-type web">Web</span>
+          <h3>Refonte du site web de l’EPO</h3>
+          <p class="meta">Septembre 2025</p>
+          <p>Participation à la refonte du site de l’École Polytechnique de Ouagadougou.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAGES -->
   <section id="experience">
-    <h2>Stages</h2>
-    <article class="job">
-      <h3>Agence Faso Boolé (ex SND)</h3>
-      <p class="meta">Juillet à septembre 2026</p>
-      <p>Conception et développement de quatre plateformes : recrutement des réservistes, recrutement des appelés, insertion professionnelle des appelés et collaboration au sein de l’Agence.</p>
-      <ul>
-        <li>Réservistes, insertion professionnelle, collaboration : Next.js (frontend et backend) et PostgreSQL</li>
-        <li>Recrutement des appelés : Laravel</li>
-      </ul>
-    </article>
-    <article class="job">
-      <h3>Agence Nationale de la Météorologie (ANAM)</h3>
-      <p class="meta">Août à septembre 2025, stage de découverte d’un mois</p>
-      <p>Découverte des serveurs, configuration de réseaux informatiques et installation de logiciels de service.</p>
-    </article>
+    <div class="wrap narrow">
+      <p class="eyebrow">Parcours professionnel</p>
+      <h2>Stages</h2>
+      <div class="timeline">
+        <article class="t-item reveal">
+          <span class="t-dot"></span>
+          <p class="meta">Juillet à septembre 2026</p>
+          <h3>Agence Faso Boolé (ex SND)</h3>
+          <p>Conception et développement de quatre plateformes : recrutement des réservistes, recrutement des appelés, insertion professionnelle des appelés et collaboration au sein de l’Agence.</p>
+          <ul>
+            <li>Réservistes, insertion professionnelle, collaboration : Next.js (frontend et backend) et PostgreSQL</li>
+            <li>Recrutement des appelés : Laravel</li>
+          </ul>
+        </article>
+        <article class="t-item reveal">
+          <span class="t-dot"></span>
+          <p class="meta">Août à septembre 2025 · stage de découverte d’un mois</p>
+          <h3>Agence Nationale de la Météorologie (ANAM)</h3>
+          <p>Découverte des serveurs, configuration de réseaux informatiques et installation de logiciels de service.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section id="competences">
-    <h2>Compétences</h2>
-    <dl class="skills">
-      <dt>Langages</dt><dd>Python, Java, C, PHP</dd>
-      <dt>Frameworks</dt><dd>Next.js, Angular, Spring Boot, Laravel, WordPress, Joomla</dd>
-      <dt>Data et IA</dt><dd>Pandas, NumPy, Jupyter, bases en Machine Learning, Deep Learning (Donut)</dd>
-      <dt>Bases de données</dt><dd>PostgreSQL</dd>
-      <dt>Systèmes</dt><dd>Linux (Ubuntu, Kali, terminal), Windows Server 2022</dd>
-      <dt>Autres</dt><dd>Programmation mobile</dd>
-      <dt>Langues</dt><dd>Français, anglais (intermédiaire), mooré</dd>
-    </dl>
+  <!-- COMPETENCES -->
+  <section id="competences" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Savoir-faire</p>
+      <h2>Compétences</h2>
+      <div class="skills">
+        <div class="card skill reveal">
+          <h3>Langages</h3>
+          <p class="pills"><span>Python</span><span>Java</span><span>C</span><span>PHP</span></p>
+        </div>
+        <div class="card skill reveal">
+          <h3>Frameworks</h3>
+          <p class="pills"><span>Next.js</span><span>Angular</span><span>Spring Boot</span><span>Laravel</span><span>WordPress</span><span>Joomla</span></p>
+        </div>
+        <div class="card skill reveal">
+          <h3>Data et IA</h3>
+          <p class="pills"><span>Pandas</span><span>NumPy</span><span>Jupyter</span><span>Machine Learning (bases)</span><span>Deep Learning (Donut)</span></p>
+        </div>
+        <div class="card skill reveal">
+          <h3>Bases de données</h3>
+          <p class="pills"><span>PostgreSQL</span></p>
+        </div>
+        <div class="card skill reveal">
+          <h3>Systèmes</h3>
+          <p class="pills"><span>Linux (Ubuntu, Kali, terminal)</span><span>Windows Server 2022</span></p>
+        </div>
+        <div class="card skill reveal">
+          <h3>Autres et langues</h3>
+          <p class="pills"><span>Programmation mobile</span><span>Français</span><span>Anglais (intermédiaire)</span><span>Mooré</span></p>
+        </div>
+      </div>
+    </div>
   </section>
 
+  <!-- FORMATION -->
   <section id="formation">
-    <h2>Formation</h2>
-    <article class="job">
-      <h3>École Polytechnique de Ouagadougou</h3>
-      <p class="meta">2024 à 2026</p>
-      <p>Institut du Génie Informatique et des Télécoms, ingéniorat 1 et 2.</p>
-    </article>
-    <article class="job">
-      <h3>Classe préparatoire du MEBAPL</h3>
-      <p class="meta">2022 à 2024</p>
-      <p>Mathématiques, physique et sciences de l’ingénieur.</p>
-    </article>
+    <div class="wrap narrow">
+      <p class="eyebrow">Études</p>
+      <h2>Formation</h2>
+      <div class="timeline">
+        <article class="t-item reveal">
+          <span class="t-dot"></span>
+          <p class="meta">2024 à 2026</p>
+          <h3>École Polytechnique de Ouagadougou</h3>
+          <p>Institut du Génie Informatique et des Télécoms, ingéniorat 1 et 2.</p>
+        </article>
+        <article class="t-item reveal">
+          <span class="t-dot"></span>
+          <p class="meta">2022 à 2024</p>
+          <h3>Classe préparatoire du MEBAPL</h3>
+          <p>Mathématiques, physique et sciences de l’ingénieur.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Pour un stage ou une collaboration, écris-moi :</p>
-    <ul class="contact">
-      <li><a href="mailto:appolinairebamogo3@gmail.com">appolinairebamogo3@gmail.com</a></li>
-      <li><a href="https://wa.me/22664505505">WhatsApp : +226 64 50 55 05</a></li>
-      <li><a href="https://www.linkedin.com/in/appolinaire-bamogo">LinkedIn : appolinaire-bamogo</a></li>
-    </ul>
-    <p class="cv"><a class="btn" href="CV_Appolinaire_BAMOGO.pdf" download>Télécharger mon CV (PDF)</a></p>
+  <!-- CONTACT -->
+  <section id="contact" class="contact-sec">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Un stage ou une collaboration ?</h2>
+        <p>Pour un stage ou une collaboration, écris-moi :</p>
+        <div class="contact-links">
+          <a href="mailto:appolinairebamogo3@gmail.com">appolinairebamogo3@gmail.com</a>
+          <a href="https://wa.me/22664505505">WhatsApp : +226 64 50 55 05</a>
+          <a href="https://www.linkedin.com/in/appolinaire-bamogo">LinkedIn : appolinaire-bamogo</a>
+        </div>
+        <a class="btn primary" href="CV_Appolinaire_BAMOGO.pdf" download>Télécharger mon CV (PDF)</a>
+      </div>
+    </div>
   </section>
-
-  <footer>© <span id="y">2026</span> Appolinaire Bamogo, Ouagadougou</footer>
 </main>
+
+<footer class="foot">
+  <div class="wrap">© <span id="y">2026</span> Appolinaire Bamogo · Ouagadougou</div>
+</footer>
 
 <script src="script.js"></script>
 </body>
