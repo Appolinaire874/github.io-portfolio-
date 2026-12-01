@@ -1,27 +1,36 @@
-// Active les animations seulement si JS est disponible
-document.documentElement.classList.add("js");
+// Petit utilitaire : exécute un bloc sans que son erreur bloque le reste
+function safe(name, fn) {
+  try { fn(); } catch (e) { console.error("[portfolio] " + name, e); }
+}
 
 // Année du pied de page
-document.getElementById("y").textContent = new Date().getFullYear();
+safe("annee", () => {
+  const y = document.getElementById("y");
+  if (y) y.textContent = new Date().getFullYear();
+});
 
 // Menu mobile
-const burger = document.getElementById("burger");
-const menu = document.getElementById("menu");
-burger.addEventListener("click", () => {
-  const open = menu.classList.toggle("open");
-  burger.setAttribute("aria-expanded", open);
+safe("menu", () => {
+  const burger = document.getElementById("burger");
+  const menu = document.getElementById("menu");
+  if (!burger || !menu) return;
+  burger.addEventListener("click", () => {
+    const open = menu.classList.toggle("open");
+    burger.setAttribute("aria-expanded", open);
+  });
+  menu.querySelectorAll("a").forEach((a) =>
+    a.addEventListener("click", () => {
+      menu.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    })
+  );
 });
-menu.querySelectorAll("a").forEach((a) =>
-  a.addEventListener("click", () => {
-    menu.classList.remove("open");
-    burger.setAttribute("aria-expanded", "false");
-  })
-);
 
 // Texte qui s'écrit (désactivé si l'utilisateur réduit les animations)
-const typed = document.getElementById("typed");
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (!reduce) {
+safe("typed", () => {
+  const typed = document.getElementById("typed");
+  if (!typed) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const words = [
     "Intelligence Artificielle",
     "Data Science",
@@ -40,46 +49,66 @@ if (!reduce) {
   }
   typed.textContent = "";
   tick();
-}
+});
 
 // Filtre des projets
-const buttons = document.querySelectorAll(".filters button");
-const projects = document.querySelectorAll(".project");
-buttons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    buttons.forEach((b) => b.classList.toggle("on", b === btn));
-    const f = btn.dataset.f;
-    projects.forEach((p) => {
-      p.hidden = f !== "all" && p.dataset.t !== f;
+safe("filtres", () => {
+  const buttons = document.querySelectorAll(".filters button");
+  const projects = document.querySelectorAll(".project");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      buttons.forEach((b) => b.classList.toggle("on", b === btn));
+      const f = btn.dataset.f;
+      projects.forEach((p) => {
+        p.hidden = f !== "all" && p.dataset.t !== f;
+      });
     });
   });
 });
 
 // Lien du menu actif selon la section visible
-const links = document.querySelectorAll("#menu a:not(.nav-cta)");
-const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
-const spy = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
-      }
-    });
-  },
-  { rootMargin: "-35% 0px -55% 0px" }
-);
-sections.forEach((s) => s && spy.observe(s));
+safe("scrollspy", () => {
+  if (!("IntersectionObserver" in window)) return;
+  const links = document.querySelectorAll("#menu a:not(.nav-cta)");
+  const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+        }
+      });
+    },
+    { rootMargin: "-35% 0px -55% 0px" }
+  );
+  sections.forEach((s) => s && spy.observe(s));
+});
 
 // Apparition progressive des blocs au défilement
-const reveal = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add("in");
-        reveal.unobserve(e.target);
-      }
-    });
-  },
-  { threshold: 0.08 }
-);
-document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+// Le contenu reste visible par défaut : on ne le masque (classe "js")
+// qu'une fois l'observateur correctement mis en place.
+safe("reveal", () => {
+  const items = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || !items.length) return;
+
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          reveal.unobserve(e.target);
+        }
+      });
+    },
+    { threshold: 0, rootMargin: "0px 0px -5% 0px" }
+  );
+  items.forEach((el) => reveal.observe(el));
+
+  // Active le masquage initial seulement maintenant
+  document.documentElement.classList.add("js");
+
+  // Filet de sécurité : si un bloc est encore caché après 2,5 s, on l'affiche
+  setTimeout(() => {
+    items.forEach((el) => el.classList.add("in"));
+  }, 2500);
+});
