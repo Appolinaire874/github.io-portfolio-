@@ -1,5 +1,30 @@
+// Active les animations seulement si JS est disponible
+document.documentElement.classList.add("js");
+
 // Année du pied de page
 document.getElementById("y").textContent = new Date().getFullYear();
+
+// Thème clair / sombre
+const root = document.documentElement;
+document.getElementById("theme").addEventListener("click", () => {
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  try { localStorage.setItem("theme", next); } catch (e) {}
+});
+
+// Menu mobile
+const burger = document.getElementById("burger");
+const menu = document.getElementById("menu");
+burger.addEventListener("click", () => {
+  const open = menu.classList.toggle("open");
+  burger.setAttribute("aria-expanded", open);
+});
+menu.querySelectorAll("a").forEach((a) =>
+  a.addEventListener("click", () => {
+    menu.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+  })
+);
 
 // Filtre des projets
 const buttons = document.querySelectorAll(".filters button");
@@ -15,9 +40,9 @@ buttons.forEach((btn) => {
 });
 
 // Lien du menu actif selon la section visible
-const links = document.querySelectorAll(".side nav a");
+const links = document.querySelectorAll("#menu a:not(.nav-cta)");
 const sections = [...links].map((a) => document.querySelector(a.getAttribute("href")));
-const observer = new IntersectionObserver(
+const spy = new IntersectionObserver(
   (entries) => {
     entries.forEach((e) => {
       if (e.isIntersecting) {
@@ -25,6 +50,20 @@ const observer = new IntersectionObserver(
       }
     });
   },
-  { rootMargin: "-30% 0px -60% 0px" }
+  { rootMargin: "-35% 0px -55% 0px" }
 );
-sections.forEach((s) => s && observer.observe(s));
+sections.forEach((s) => s && spy.observe(s));
+
+// Apparition progressive des blocs au défilement
+const reveal = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        reveal.unobserve(e.target);
+      }
+    });
+  },
+  { threshold: 0.12 }
+);
+document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
