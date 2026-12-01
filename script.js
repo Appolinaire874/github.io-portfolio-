@@ -1,4 +1,4 @@
-// Petit utilitaire : exécute un bloc sans que son erreur bloque le reste
+// Chaque bloc est isolé : une erreur dans l'un n'empêche pas les autres
 function safe(name, fn) {
   try { fn(); } catch (e) { console.error("[portfolio] " + name, e); }
 }
@@ -82,33 +82,4 @@ safe("scrollspy", () => {
     { rootMargin: "-35% 0px -55% 0px" }
   );
   sections.forEach((s) => s && spy.observe(s));
-});
-
-// Apparition progressive des blocs au défilement
-// Le contenu reste visible par défaut : on ne le masque (classe "js")
-// qu'une fois l'observateur correctement mis en place.
-safe("reveal", () => {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || !items.length) return;
-
-  const reveal = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          reveal.unobserve(e.target);
-        }
-      });
-    },
-    { threshold: 0, rootMargin: "0px 0px -5% 0px" }
-  );
-  items.forEach((el) => reveal.observe(el));
-
-  // Active le masquage initial seulement maintenant
-  document.documentElement.classList.add("js");
-
-  // Filet de sécurité : si un bloc est encore caché après 2,5 s, on l'affiche
-  setTimeout(() => {
-    items.forEach((el) => el.classList.add("in"));
-  }, 2500);
 });
