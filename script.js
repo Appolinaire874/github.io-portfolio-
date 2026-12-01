@@ -4,14 +4,6 @@ document.documentElement.classList.add("js");
 // Année du pied de page
 document.getElementById("y").textContent = new Date().getFullYear();
 
-// Thème clair / sombre
-const root = document.documentElement;
-document.getElementById("theme").addEventListener("click", () => {
-  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  root.setAttribute("data-theme", next);
-  try { localStorage.setItem("theme", next); } catch (e) {}
-});
-
 // Menu mobile
 const burger = document.getElementById("burger");
 const menu = document.getElementById("menu");
@@ -25,6 +17,30 @@ menu.querySelectorAll("a").forEach((a) =>
     burger.setAttribute("aria-expanded", "false");
   })
 );
+
+// Texte qui s'écrit (désactivé si l'utilisateur réduit les animations)
+const typed = document.getElementById("typed");
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  const words = [
+    "Intelligence Artificielle",
+    "Data Science",
+    "Optimisation mathématique",
+    "Développement web"
+  ];
+  let w = 0, i = 0, del = false;
+  function tick() {
+    const word = words[w];
+    typed.textContent = word.slice(0, i);
+    let delay = del ? 35 : 80;
+    if (!del && i === word.length) { del = true; delay = 1500; }
+    else if (del && i === 0) { del = false; w = (w + 1) % words.length; delay = 350; }
+    i += del ? -1 : 1;
+    setTimeout(tick, delay);
+  }
+  typed.textContent = "";
+  tick();
+}
 
 // Filtre des projets
 const buttons = document.querySelectorAll(".filters button");
@@ -64,6 +80,6 @@ const reveal = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.12 }
+  { threshold: 0.08 }
 );
 document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
